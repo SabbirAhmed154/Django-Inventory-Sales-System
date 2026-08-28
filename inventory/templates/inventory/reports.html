@@ -1,0 +1,124 @@
+{% extends 'inventory/base.html' %}
+
+{% block content %}
+
+<h1 class="mb-4">
+    Sales Reports
+</h1>
+
+
+<!-- DAILY REPORT -->
+
+<h3>Daily Sales Report</h3>
+
+<table class="table table-bordered table-striped bg-white">
+
+    <thead class="table-dark">
+
+        <tr>
+            <th>Date</th>
+            <th>Orders</th>
+            <th>Revenue</th>
+            <th>Profit</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+    {% for row in daily_sales %}
+
+        <tr>
+
+            <td>
+                {{ row.day }}
+            </td>
+
+            <td>
+                {{ row.orders }}
+            </td>
+
+            <td>
+                ৳ {{ row.revenue }}
+            </td>
+
+            <td>
+                ৳ {{ row.profit }}
+            </td>
+
+        </tr>
+
+    {% empty %}
+
+        <tr>
+            <td colspan="4">
+                No sales data available.
+            </td>
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+
+<!-- MONTHLY REPORT -->
+
+<h3 class="mt-5">
+    Monthly Sales Report
+</h3>
+
+<table class="table table-bordered table-striped bg-white">
+
+    <thead class="table-dark">
+
+        <tr>
+            <th>Month</th>
+            <th>Orders</th>
+            <th>Revenue</th>
+            <th>Profit</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+    {% for row in monthly_sales %}
+
+        <tr>
+
+            <td>
+                {{ row.month }}
+            </td>
+
+            <td>
+                {{ row.orders }}
+            </td>
+
+            <td>
+                ৳ {{ row.revenue }}
+            </td>
+
+            <td>
+                ৳ {{ row.profit }}
+            </td>
+
+        </tr>
+
+    {% empty %}
+
+        <tr>
+            <td colspan="4">
+                No monthly sales data available.
+            </td>
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+
+{% endblock %}

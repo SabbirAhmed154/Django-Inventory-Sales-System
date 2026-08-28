@@ -1,0 +1,75 @@
+{% extends 'inventory/base.html' %}
+
+{% block content %}
+
+<h1>Products</h1>
+
+<a
+    class="btn"
+    href="{% url 'product_add' %}"
+>
+    Add Product
+</a>
+
+
+<form method="get">
+
+    <input
+        type="text"
+        name="q"
+        placeholder="Search product"
+    >
+
+    <button>
+        Search
+    </button>
+
+</form>
+
+
+<table>
+
+<tr>
+
+    <th>Name</th>
+    <th>Category</th>
+    <th>Price</th>
+    <th>Stock</th>
+    <th>Action</th>
+
+</tr>
+
+
+{% for product in products %}
+
+<tr>
+
+    <td>{{ product.name }}</td>
+
+    <td>{{ product.category }}</td>
+
+    <td>{{ product.price }}</td>
+
+    <td>{{ product.stock }}</td>
+
+    <td>
+
+        <a href="{% url 'product_edit' product.id %}">
+            Edit
+        </a>
+
+        |
+
+        <a href="{% url 'product_delete' product.id %}">
+            Delete
+        </a>
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

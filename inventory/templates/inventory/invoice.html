@@ -1,0 +1,73 @@
+{% extends 'inventory/base.html' %}
+
+{% block content %}
+
+<h1>
+    Invoice #{{ sale.id }}
+</h1>
+
+<p>
+    Customer: {{ sale.customer }}
+</p>
+
+<p>
+    Date: {{ sale.sale_date }}
+</p>
+
+<p>
+    Payment Method:
+    {{ sale.payment_method }}
+</p>
+
+
+<table>
+
+<tr>
+
+    <th>Product</th>
+
+    <th>Quantity</th>
+
+    <th>Unit Price</th>
+
+    <th>Subtotal</th>
+
+</tr>
+
+
+{% for item in sale.items.all %}
+
+<tr>
+
+    <td>
+        {{ item.product.name }}
+    </td>
+
+    <td>
+        {{ item.quantity }}
+    </td>
+
+    <td>
+        {{ item.unit_price }}
+    </td>
+
+    <td>
+        {{ item.subtotal }}
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+
+<h2>
+    Total: {{ sale.total_amount }}
+</h2>
+
+<button onclick="window.print()">
+    Print Invoice
+</button>
+
+{% endblock %}

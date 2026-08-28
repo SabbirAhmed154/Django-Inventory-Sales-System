@@ -1,0 +1,72 @@
+{% extends 'inventory/base.html' %}
+
+{% block content %}
+
+<h1>Customers</h1>
+
+<a
+    class="btn"
+    href="{% url 'customer_add' %}"
+>
+    Add Customer
+</a>
+
+
+<form method="get">
+
+    <input
+        type="text"
+        name="q"
+        placeholder="Search customer"
+    >
+
+    <button>
+        Search
+    </button>
+
+</form>
+
+
+<table>
+
+<tr>
+
+    <th>Name</th>
+    <th>Phone</th>
+    <th>Email</th>
+    <th>Action</th>
+
+</tr>
+
+
+{% for customer in customers %}
+
+<tr>
+
+    <td>{{ customer.name }}</td>
+
+    <td>{{ customer.phone }}</td>
+
+    <td>{{ customer.email }}</td>
+
+    <td>
+
+        <a href="{% url 'customer_edit' customer.id %}">
+            Edit
+        </a>
+
+        |
+
+        <a href="{% url 'customer_delete' customer.id %}">
+            Delete
+        </a>
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

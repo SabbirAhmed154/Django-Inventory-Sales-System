@@ -1,0 +1,56 @@
+{% extends 'inventory/base.html' %}
+
+{% block content %}
+
+<h1>Sales</h1>
+
+<a
+    class="btn"
+    href="{% url 'sale_create' %}"
+>
+    Create Sale
+</a>
+
+<table>
+
+<tr>
+
+    <th>ID</th>
+    <th>Customer</th>
+    <th>Payment</th>
+    <th>Total</th>
+    <th>Date</th>
+    <th>Invoice</th>
+
+</tr>
+
+
+{% for sale in sales %}
+
+<tr>
+
+    <td>{{ sale.id }}</td>
+
+    <td>{{ sale.customer }}</td>
+
+    <td>{{ sale.payment_method }}</td>
+
+    <td>{{ sale.total_amount }}</td>
+
+    <td>{{ sale.sale_date }}</td>
+
+    <td>
+
+        <a href="{% url 'invoice' sale.id %}">
+            View
+        </a>
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}
