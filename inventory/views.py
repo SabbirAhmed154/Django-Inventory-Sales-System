@@ -1,5 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth import login
 
 from django.db import transaction
 from django.db.models import Sum, Count, Q
@@ -7,6 +9,40 @@ from django.db.models.functions import TruncDate, TruncMonth
 
 from .models import Product, Customer, Sale, SaleItem
 from .forms import ProductForm, CustomerForm, SaleCreateForm
+
+
+# ===============================
+# REGISTER
+# ===============================
+
+def register(request):
+
+    if request.user.is_authenticated:
+        return redirect('dashboard')
+
+    if request.method == 'POST':
+
+        form = UserCreationForm(request.POST)
+
+        if form.is_valid():
+
+            user = form.save()
+
+            login(request, user)
+
+            return redirect('dashboard')
+
+    else:
+
+        form = UserCreationForm()
+
+    return render(
+        request,
+        'registration/register.html',
+        {
+            'form': form
+        }
+    )
 
 
 # ===============================
@@ -40,7 +76,6 @@ def dashboard(request):
     )[:5]
 
     # Low Stock Products
-    # Stock 5 or less হলে dashboard-এ warning দেখাবে
     low_stock_products = Product.objects.filter(
         stock__lte=5
     ).order_by('stock')

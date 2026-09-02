@@ -6,7 +6,20 @@ from . import views
 
 urlpatterns = [
 
-    # Login / Logout
+    # =========================
+    # REGISTER
+    # =========================
+
+    path(
+        'register/',
+        views.register,
+        name='register'
+    ),
+
+    # =========================
+    # LOGIN / LOGOUT
+    # =========================
+
     path(
         'login/',
         auth_views.LoginView.as_view(
@@ -21,14 +34,20 @@ urlpatterns = [
         name='logout'
     ),
 
-    # Dashboard
+    # =========================
+    # DASHBOARD
+    # =========================
+
     path(
         '',
         views.dashboard,
         name='dashboard'
     ),
 
-    # Products
+    # =========================
+    # PRODUCTS
+    # =========================
+
     path(
         'products/',
         views.product_list,
@@ -53,7 +72,10 @@ urlpatterns = [
         name='product_delete'
     ),
 
-    # Customers
+    # =========================
+    # CUSTOMERS
+    # =========================
+
     path(
         'customers/',
         views.customer_list,
@@ -78,7 +100,10 @@ urlpatterns = [
         name='customer_delete'
     ),
 
-    # Sales
+    # =========================
+    # SALES
+    # =========================
+
     path(
         'sales/',
         views.sale_list,
@@ -97,10 +122,14 @@ urlpatterns = [
         name='invoice'
     ),
 
-    # Reports
+    # =========================
+    # REPORTS
+    # =========================
+
     path(
         'reports/',
         views.reports,
         name='reports'
     ),
+
 ]
